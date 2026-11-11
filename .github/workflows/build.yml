@@ -10,22 +10,22 @@ jobs:
     container: texlive/texlive:latest
 
     steps:
-    - name: Checkout repo
-      uses: actions/checkout@v6
+      - name: Checkout repo
+        uses: actions/checkout@v6
 
-    - name: Install fonts
-      run: |
-        apt update
-        apt install --yes \
-          fonts-roboto \
-          fonts-adobe-sourcesans3 \
-          ;
+      - name: Install fonts
+        run: |
+          apt update
+          apt install --yes \
+            fonts-roboto \
+            fonts-adobe-sourcesans3 \
+            ;
 
-    - name: Compile
-      run: make
+      - name: Compile
+        run: make
 
-    - uses: actions/upload-artifact@v7
-      with:
-        name: cv
-        path: cv.pdf
-        archive: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Marcin_Jurczak
+          path: Marcin_Jurczak.pdf
+          archive: false
