@@ -10,47 +10,54 @@
 
 %---------------------------------------------------------
     \cventry
-    {FIS Site Reliability Engineer} % Job title
-    {Hapag-Lloyd AG} % Organization
-    {Gdańsk, Poland} % Location
-    {Mar. 2025 --- Present} % Date(s)
-    {
+        {FIS Site Reliability Engineer} % Job title
+        {Hapag-Lloyd AG} % Organization
+        {Gdańsk, Poland} % Location
+        {Mar. 2025 --- Present} % Date(s)
+        {
         \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item Automated legacy Freight Information System (FIS) deployments on IBM Mainframes by replacing manual GUI configurations in UrbanCode Deploy with version-controlled Bash scripts stored in Git.
-        \item Troubleshot production reliability and performance issues across WebSphere Liberty servers and mainframe infrastructure using Datadog, Grafana, and the ELK stack.
-        \item Maintained and optimized Jenkins and GitLab CI/CD pipelines to support continuous integration and deployment in alignment with development and platform teams.
-        \item Collaborated across development, database, and observability teams to ensure the high availability of critical global shipping and booking systems.  
+            \item Implemented a WAR file replacement path strategy that eliminated full server restarts during deployment, reducing average deployment time from 22 to 6 minutes.
+            \item Automated legacy Freight Information System (FIS) deployments on IBM Mainframe by replacing manual GUI configurations in UrbanCode Deploy with version-controlled Bash scripts.
+            \item Overhauled the Datadog dashboard for WebSphere Application Servers (WAS), adding visibility into JVM heap utilization, thread pools, managed connections, CPU, and memory to speed up issue diagnosis.
+            \item Created Datadog monitors and threshold-based alerts for WAS health metrics, enabling the team to identify and respond quickly to emerging system issues.
+            \item Provisioned a team-wide GitLab Runner group on AWS using Terraform and EC2 Auto Scaling: a 24/7 manager, one warm worker for immediate job pickup, and up to 8 ephemeral workers that are replaced after every job.
+            \item Redesigned WebSphere Liberty Profile (WLP) configuration deployment scripts in UrbanCode Deploy, simplifying the implementation and making future changes easier to review and maintain.
+            \item Developed an automated deployment risk assessment script in Python that parsed release scope MRs, built local repository contexts, and generated classified risk reports (Critical-Low) with diagnostic summaries.
+            \item Provisioned an event-driven AWS ECS Fargate runner in GitLab via Terraform to run periodic scope monitoring and automated risk evaluations.
+            \item Maintained Jenkins and GitLab CI/CD pipelines supporting the FIS platform's build and deployment workflows.
+            \item Collaborated with Database and Core Applications teams to diagnose and resolve production incidents affecting critical global shipping systems.
         \end{cvitems}
-    }
+        }
 
 %---------------------------------------------------------
     \cventry
-    {Infrastructure and DevOps Engineer} % Job title
-    {Intel Technology Poland} % Organization
-    {Gdańsk, Poland} % Location
-    {Jul. 2022 --- Dec. 2024} % Date(s)
-    {
+        {Infrastructure and DevOps Engineer} % Job title
+        {Intel Technology Poland} % Organization
+        {Gdańsk, Poland} % Location
+        {Jul. 2022 --- Dec. 2024} % Date(s)
+        {
         \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item Architected and configured hybrid Linux/Windows self-hosted GitHub Actions runner infrastructure, automating runner provisioning and environment scaling using shell scripts.
-        \item Containerized build environments using Docker and integrated Coverity static analysis gates to enforce pipeline security and code quality.
-        \item Conducted technical training sessions on CI/CD practices and static analysis, authoring extensive developer documentation to accelerate team onboarding.   
+            \item Architected and managed a self-hosted GitHub Actions runner fleet (Linux and Windows hosts, ~64 executors across available cores), resolving complex cross-compilation failures for ESXi and EFI targets.
+            \item Optimized resource allocation for 20+ daily active developers by integrating Kubernetes-based ARC runners (Actions Runner Controller) for non-compilation workloads, implementing capacity planning to prevent resource contention.
+            \item Established first static analysis gates using Coverity in CI pipelines, identifying 300+ critical bugs and enabling direct triage within PR workflows.
+            \item Managed build orchestration and CI pipelines for a core internal SDK and 7 dependent tools, spanning cross-compilation across six target platforms (Linux, Windows, ESXi, EFI, FreeBSD, Solaris) and multiple architectures, and ensuring consistent SDK versioning across all consumers.
+            \item Conducted technical training and authored developer documentation on CI/CD and static analysis, and built triage guides to help teams integrate Coverity into their development workflow.
+            \item Improved pipeline reliability by implementing CI job timeouts and health checks, preventing runner starvation caused by third-party tool hangs.
         \end{cvitems}
-    }
+        }
 
 %---------------------------------------------------------
     \cventry
-    {Software Development Intern} % Job title
-    {Intel Technology Poland} % Organization
-    {Gdańsk, Poland} % Location
-    {Mar. 2020 --- Jun. 2022} % Date(s)
-    {
+        {Software Development Intern} % Job title
+        {Intel Technology Poland} % Organization
+        {Gdańsk, Poland} % Location
+        {Mar. 2020 --- Jun. 2022} % Date(s)
+        {
         \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item Migrated 30+ legacy source code repositories from TeamForge to GitHub, ensuring complete history and metadata integrity.
-        \item Designed, optimized, and maintained Jenkins CI pipelines and build systems for internal developer tools.
-        \item Contributed to internal tool development, performed regular code reviews, and onboarded teams to Git/GitHub.
-        \item Developed a sample integration application using an internal SDK to demonstrate software development best practices.
+            \item Automated the migration of 30+ legacy repositories from SourceForge to GitHub using a custom Bash toolkit, preserving data integrity and easing developers' transition to the new workflow.
+            \item Designed and maintained Jenkins CI pipelines across 8 repositories for a core SDK and its dependent tools, and helped other teams onboard Jenkins into their own CI workflows.
         \end{cvitems}
-    }
+        }
 
 %---------------------------------------------------------
 \end{cventries}

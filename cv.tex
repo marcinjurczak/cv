@@ -18,7 +18,7 @@
 % CONFIGURATIONS
 %-------------------------------------------------------------------------------
 % A4 paper size by default, use 'letterpaper' for US letter
-\documentclass[11pt, a4paper]{awesome-cv}
+\documentclass[12pt, a4paper]{awesome-cv}
 
 % Configure page margins with geometry
 \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
@@ -59,9 +59,9 @@
 
 \mobile{REDACTED_PHONE}
 \email{redacted@example.com}
-% \homepage{www.com}
 \github{marcinjurczak}
 \linkedin{marcin-jurczak}
+% \homepage{www.com}
 % \gitlab{gitlab-id}
 % \stackoverflow{SO-id}{SO-name}
 % \twitter{@twit}
@@ -91,7 +91,6 @@
   % {\thepage}
   {}{Marcin Jurczak~~~·~~~Curriculum Vitae}{}
 
-
 %-------------------------------------------------------------------------------
 %	CV/RESUME CONTENT
 %	Each section is imported separately, open each file in turn to modify content
@@ -99,8 +98,10 @@
 
 \input{cv/summary.tex}
 \input{cv/experience.tex}
-\input{cv/education.tex}
+\newpage
 \input{cv/skills.tex}
+\input{cv/projects.tex}
+\input{cv/education.tex}
 \input{cv/honors.tex}
 
 % \input{cv/extracurricular.tex}
@@ -115,5 +116,7 @@
 % \end{spacing}
 % \vspace*{\fill}
 %-------------------------------------------------------------------------------
+\vfill
+\gdprclause
 \end{document}
 
