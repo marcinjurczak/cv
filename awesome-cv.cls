@@ -69,8 +69,29 @@
 \RequirePackage{etoolbox}
 % Needed to change line spacing in specific environment
 \RequirePackage{setspace}
+% Disable automatic word-wrap hyphenation for clean ATS text extraction
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 % Needed to manage fonts
 \RequirePackage[quiet]{fontspec}
+% Ensure ASCII hyphen-minus (U+002D) maps to U+002D instead of soft hyphen (U+00AD) in PDF ToUnicode
+\directlua{
+  local function fix_hyphen_tounicode(tfmdata)
+    if not (tfmdata and tfmdata.characters) then return end
+    local c2d = tfmdata.characters[0x2D]
+    if c2d then
+      c2d.tounicode = "002D"
+      c2d.unicode = 0x2D
+    end
+    for _, ch in pairs(tfmdata.characters) do
+      if ch.tounicode == "00AD" or ch.unicode == 0xAD then
+        ch.tounicode = "002D"
+        ch.unicode = 0x2D
+      end
+    end
+  end
+  luatexbase.add_to_callback("luaotfload.patch_font", fix_hyphen_tounicode, "fix_hyphen_tounicode")
+}
 % To support LaTeX quoting style
 \defaultfontfeatures{Ligatures=TeX}
 % Needed to manage math fonts
@@ -78,9 +99,6 @@
 % Needed to use icons from font-awesome
 \RequirePackage{fontawesome6}
 \RequirePackage{accsupp}
-\defaultfontfeatures{
-  Renderer=HarfBuzz,
-}
 \setmainfont{Source Sans 3}[
   UprightFont=*,
   ItalicFont=* Italic,
@@ -236,9 +254,9 @@
 \newcommand*{\honordescstyle}[1]{{\fontsize{9pt}{1em}\bodyfont\color{graytext} #1}}
 
 % For elements of skill
-\newcommand*{\skilltypestyle}[1]{{\fontsize{11pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
+\newcommand*{\skilltypestyle}[1]{{\fontsize{10pt}{1.15em}\bodyfont\bfseries\color{darktext} #1}}
 \newcommand*{\skillstarstyle}[1]{{\fontsize{7pt}{1em}\bodyfont\bfseries\color{lightlightgray} #1}}
-\newcommand*{\skillsetstyle}[1]{{\fontsize{10pt}{1em}\bodyfontlight\color{text} #1}}
+\newcommand*{\skillsetstyle}[1]{{\fontsize{10pt}{1.15em}\bodyfontlight\color{text} #1}}
 
 % For elements of the cover letter
 \newcommand*{\lettersectionstyleface}[1]{{\fontsize{14pt}{1em}\bodyfont\bfseries #1}}
@@ -547,7 +565,7 @@
       \ifthenelse{\isundefined{\@mobile}}%
         {}%
         {%
-          \href{\@teluri}{\faAlt{tel:\@mobile}{\faMobile}{\@mobile}}%
+          \href{\@teluri}{\faAlt{\@mobile}{\faMobile}{\@mobile}}%
           \setbool{isstart}{false}%
         }%
       \ifthenelse{\isundefined{\@whatsapp}}%
@@ -560,7 +578,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep\allowbreak}%
-          \href{mailto:\@email}{\faAlt{mailto:\@email}{\faEnvelope}{\@email}}%
+          \href{mailto:\@email}{\faAlt{\@email}{\faEnvelope}{\@email}}%
         }%
       \ifthenelse{\isundefined{\@dateofbirth}}%
         {}%
@@ -578,7 +596,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep\allowbreak}%
-          \href{https://github.com/\@github}{\faAlt{GitHub: @\@github}{\faSquareGithub}{\@github}}%
+          \href{https://github.com/\@github}{\faAlt{github.com/\@github}{\faSquareGithub}{\@github}}%
         }%
       \ifthenelse{\isundefined{\@gitlab}}%
         {}%
@@ -602,7 +620,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep\allowbreak}%
-          \href{https://www.linkedin.com/in/\@linkedin}{\faAlt{LinkedIn: /in/\@linkedin}{\faLinkedin}{\@linkedin}}%
+          \href{https://www.linkedin.com/in/\@linkedin}{\faAlt{linkedin.com/in/\@linkedin}{\faLinkedin}{\@linkedin}}%
         }%
       \ifthenelse{\isundefined{\@orcid}}%
         {}%
@@ -736,6 +754,7 @@
 \newenvironment{cvparagraph}{%
   \vspace{\acvSectionContentTopSkip}
   \vspace{-3mm}
+  \raggedright
   \paragraphstyle
 }{%
   \par
@@ -790,40 +809,37 @@
   \end{tabular*}
 }
 
-% Define an environment for cvhonor
+% Define an environment for cvhonor (single-column linear layout for ATS compatibility)
 \newenvironment{cvhonors}{%
   \vspace{\acvSectionContentTopSkip}
-  \vspace{-2mm}
-  \begin{center}
-    \setlength\tabcolsep{0pt}
-    \setlength{\extrarowheight}{0pt}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} C{1.5cm} L{\textwidth - 4.0cm} R{2.5cm}}
+  \vspace{-1.5mm}
+  \begin{itemize}[leftmargin=0pt, label={}, nosep, itemsep=1.5mm]
+    \raggedright
 }{%
-    \end{tabular*}
-  \end{center}
+  \end{itemize}
 }
 % Define a line of cv information(honor, award or something else)
 % Usage: \cvhonor{<position>}{<title>}{<location>}{<date>}{<desc>}
 \newcommand*{\cvhonor}[5]{%
-  \honordatestyle{#4} & \honorpositionstyle{#1}, \honortitlestyle{#2} & \honorlocationstyle{#3} \\
-                      & \honordescstyle{#5} \\
+  \item \honorpositionstyle{#1}, \honortitlestyle{#2}\hfill\honorlocationstyle{#3} \honordatestyle{(#4)}%
+  \ifstrempty{#5}{}{\\\honordescstyle{#5}}%
 }
 
-% Define an environment for cvskill
+% Define an environment for cvskill (single-column inline layout for ATS compatibility)
 \newenvironment{cvskills}{%
   \vspace{\acvSectionContentTopSkip}
-  \vspace{-2.0mm}
-    \setlength\tabcolsep{1ex}
-    \setlength{\extrarowheight}{0pt}
-    \tabularx{\textwidth}{r>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}X}
+  \vspace{-1.5mm}
+  \begin{itemize}[leftmargin=0pt, label={}, nosep, itemsep=1.2mm]
+    \raggedright
 }{%
-\endtabularx\par
+  \end{itemize}
+  \vspace{2mm}
 }
 
 % Define a line of cv information(skill)
 % Usage: \cvskill{<type>}{<skillset>}
 \newcommand*{\cvskill}[2]{%
-  \skilltypestyle{#1} & \leavevmode\skillsetstyle{#2} \\
+  \item \skilltypestyle{#1:}~\skillsetstyle{#2}
 }
 
 % Define an environment for cvskilltriple to put 3 skills into 1 line
@@ -872,13 +888,13 @@
 % Define an environment for cvitems(for cventry)
 \newenvironment{cvitems}{%
   \vspace{-4.0mm}
-  \begin{justify}
+  \begin{FlushLeft}
   \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
     \setlength{\parskip}{0pt}
     \renewcommand{\labelitemi}{\bullet}
 }{%
   \end{itemize}
-  \end{justify}
+  \end{FlushLeft}
   \vspace{1.0mm}
 }
 
