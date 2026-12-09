@@ -1,0 +1,38 @@
+name: Compile Markdown PDF
+
+on:
+  push:
+    paths:
+      - "markdown/**"
+      - "latex/fonts/**"
+      - ".github/workflows/build-markdown.yml"
+  pull_request:
+    paths:
+      - "markdown/**"
+      - "latex/fonts/**"
+      - ".github/workflows/build-markdown.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+
+      - name: Compile
+        run: make -C markdown
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Marcin_Jurczak-markdown
+          path: markdown/Marcin_Jurczak.pdf
+          archive: false
