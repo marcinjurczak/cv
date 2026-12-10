@@ -5,6 +5,7 @@ Pure Markdown CV (`cv.md`) compiled directly to A4 PDF with [Typst](https://typs
 ## Files
 
 - `cv.md` — Pure GitHub-Flavored Markdown CV (renders directly on GitHub, Obsidian, VS Code, etc.).
+- `bullets.md` — Master library of active, variant, and extra experience/project bullets (plus tailorable summaries) for swapping per job application.
 - `template.typ` — Small Typst styling template that renders `cv.md` via `@preview/cmarker`.
 - `Makefile` — Build shortcuts (`make`, `make watch`, `make clean`).
 

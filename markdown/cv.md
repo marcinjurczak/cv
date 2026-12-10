@@ -17,21 +17,22 @@ Site Reliability / DevOps Engineer with 5 years of experience building and opera
 _Gdańsk, Poland · Mar 2025 – Present_
 
 - **AWS GitLab Runner platform:** Built a cost-efficient, team-wide runner fleet with Terraform and EC2 Auto Scaling — a 24/7 manager, one warm worker for immediate job pickup, and up to **8 ephemeral Spot Instance workers** replaced after every job.
-- **WebSphere observability:** Built Datadog dashboards, monitors, and threshold-based alerts across **50+ WebSphere Application Servers** (dev, QA, production) covering JVM heap, thread pools, managed connections, CPU, and memory, speeding up diagnosis and incident response.
+- **WebSphere observability:** Built Datadog dashboards and version-controlled JSON monitors across **72 WebSphere Application Servers** (52 prod, 20 dev/QA; online and batch) covering JVM, thread pools, connections, CPU, and memory, tuning noisy alerts to cut alert fatigue and speed up incident response.
 - **IaC security scanning:** Integrated Trivy into GitLab CI pipelines to scan Terraform code for security misconfigurations and vulnerabilities, enforcing automated pre-provision security gates on every MR before apply.
 - **Faster deployments:** Implemented in-place WAR file replacement to eliminate full application server restarts during deployment, reducing average deployment time from **22 to 6 minutes**.
 - **Mainframe & WLP automation:** Automated legacy FIS (Freight Information System) deployments on IBM Mainframe by replacing manual UrbanCode Deploy GUI configuration with version-controlled Bash scripts, and redesigned WLP (WebSphere Liberty Profile) configuration scripts for easier review and maintenance.
-- **AI deployment risk pipeline:** Built an automated release risk assessment pipeline where a Python tool parses release-scope MRs and assembles repository context, which a GitHub Copilot agent (LLM) analyzes to produce classified risk reports (Critical–Low), running periodically on an event-driven **AWS ECS Fargate** runner provisioned via Terraform.
+- **AI deployment risk pipeline:** Built an automated risk assessment pipeline analyzing **70–150 MRs** per bi-weekly release — a Python tool parses release MRs and assembles repository context, which a GitHub Copilot agent (LLM) analyzes into classified risk reports (Critical–Low) on a Terraform-provisioned AWS ECS Fargate runner.
 - **CI/CD & incident response:** Maintained Jenkins and GitLab CI/CD pipelines supporting the FIS platform's build and deployment workflows, and collaborated with Database and Core Applications teams to diagnose and resolve production incidents affecting critical global shipping systems.
 
 ### Infrastructure and DevOps Engineer — Intel Technology Poland
 
 _Gdańsk, Poland · Jul 2022 – Dec 2024_
 
-- **Self-hosted runner fleet:** Architected and managed a GitHub Actions runner fleet across Linux and Windows hosts (**~64 executors** across available cores), resolving complex cross-compilation failures for ESXi and EFI targets.
-- **Kubernetes ARC scaling:** Optimized resource allocation for **20+ daily active developers** by integrating Kubernetes-based ARC runners (Actions Runner Controller) for non-compilation workloads, implementing capacity planning to prevent resource contention.
+- **Self-hosted runner fleet:** Operated a GitHub Actions fleet (**~64 executors** across Linux and Windows hosts) running Dockerized cross-compilation toolchains for Intel Ethernet diagnostics (**~60–75 CI runs/day**, 15 engineers).
+- **CI workload tiering (Kubernetes ARC):** Adopted Intel's platform Kubernetes ARC runners for lightweight workflows (linters, stale-PR cleanup), isolating heavy C cross-compilation and Coverity scans on dedicated Docker hosts to prevent resource contention.
 - **Static analysis gates:** Established the first Coverity static analysis gates in CI pipelines, identifying **300+ critical bugs** and enabling direct triage within PR workflows.
-- **Multi-platform SDK orchestration:** Managed build orchestration and CI pipelines for a core internal SDK and **7 dependent tools**, spanning cross-compilation across six target platforms (Linux, Windows, ESXi, EFI, FreeBSD, Solaris) and multiple architectures, ensuring consistent SDK versioning across all consumers.
+- **Multi-platform SDK orchestration:** Parallelized build orchestration and CI pipelines for a core internal SDK and 7 dependent tools, spanning cross-compilation across six target platforms (Linux, Windows, ESXi, EFI, FreeBSD, Solaris) and multiple architectures with consistent SDK versioning.
+- **Toolchain modernization:** Migrated legacy EFI (**UDK2010 → EDK2**) and ESXi (**6.3 → 9.0**) builds, updating build scripts, toolchains, dependencies, and C code so libraries and tools compiled cleanly and passed test suites.
 - **Developer enablement:** Conducted technical training, authored CI/CD and static analysis documentation, and built triage guides to help teams integrate Coverity into their development workflow.
 - **Pipeline reliability:** Implemented CI job timeouts and health checks, preventing runner starvation caused by third-party tool hangs.
 
@@ -39,8 +40,8 @@ _Gdańsk, Poland · Jul 2022 – Dec 2024_
 
 _Gdańsk, Poland · Mar 2020 – Jun 2022_
 
-- **Repository migration:** Automated the migration of **30+ legacy repositories** from SourceForge to GitHub using a custom Bash toolkit, preserving data integrity and easing developers' transition to the new workflow.
-- **Jenkins onboarding:** Designed and maintained Jenkins CI pipelines across **8 repositories** for a core SDK and its dependent tools, and helped other teams onboard Jenkins into their own CI workflows.
+- **Repository migration:** Automated the migration of **30+ legacy repositories** from TeamForge to GitHub using a custom Bash toolkit, preserving data integrity and easing developers' transition to the new workflow.
+- **Jenkins onboarding:** Designed and maintained Jenkins CI pipelines across 8 repositories for a core SDK and its dependent tools, and helped other teams onboard Jenkins into their own CI workflows.
 
 ## Technical Skills
 
@@ -64,7 +65,8 @@ _2024 – Present_
 - Implemented an automated performance testing framework using **k6** and the k6-operator to conduct load and stress tests on infrastructure services and identify system bottlenecks.
 - Deployed a full observability stack (**Prometheus, Grafana, Loki, Alloy**) covering system, hardware, and resource metrics and application logs across the cluster.
 - Secured all cluster secrets with **SOPS** encryption in a GitHub GitOps repository so the full cluster configuration stays version-controlled without exposing credentials.
-- Tuned Linux kernel network parameters (sysctl) across all nodes via Ansible to resolve filesystem and network bottlenecks.
+- Built an ephemeral end-to-end test environment in GitHub Actions that bootstraps the cluster's GitOps infrastructure in a throwaway **kind cluster** with per-run SOPS keys, verifies layered Flux reconciliation, and runs in-cluster smoke tests.
+- Tuned Linux kernel network parameters (**sysctl**) across all nodes via Ansible to resolve filesystem and network bottlenecks.
 
 ### Infrastructure as Code — Ansible & Git
 
