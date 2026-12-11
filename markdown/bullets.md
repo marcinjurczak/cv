@@ -8,10 +8,10 @@ Master library of ready-to-paste Markdown bullet points for [cv.md](cv.md). Ever
 
 | Target Role | Suggested Swaps / Emphasis |
 | :--- | :--- |
-| **Cloud / AWS / Platform SRE** | Lead Hapag-Lloyd with `HL-1` (or `HL-1b`), `HL-6`, `HL-3`, `HL-2`; keep `IN-1`, `IN-2`, `IN-6`; on Homelab use `HLAB-1b`, `HLAB-5`, `HLAB-10` (CI/ARC/Zot) |
-| **Kubernetes / Systems / Linux SRE** *(e.g. Akamai ACDC / Senior II)* | Keep `HL-1`, `HL-2`, `HL-7b` (incident response); lead Intel with `IN-1`, `IN-2`, `IN-4`, `IN-6`; on Homelab pick `HLAB-1b`, `HLAB-6`, `HLAB-7` (Prometheus cardinality), `HLAB-9` (networking/security) |
-| **AI / Inference Cloud SRE** *(e.g. Akamai Inference Cloud)* | Highlight `HL-6` (LLM risk pipeline on ECS Fargate) + `HLAB-8` (n8n + Alertmanager + ephemeral GPU/Ollama triage) + `HLAB-1b` (multi-arch K8s) + `HLAB-7` (Prometheus observability) |
-| **CI/CD & DevSecOps Engineer** | Keep `HL-1`, `HL-3`, `HL-4`, `HL-6`, `HL-7a`; lead Intel with `IN-1`, `IN-2`, `IN-3`, `IN-4`, `IN-6`; on Homelab pick `HLAB-4`, `HLAB-5`, `HLAB-10` |
+| **Cloud / AWS / Platform SRE** | Lead Hapag-Lloyd with `HL-1` (or `HL-1b`), `HL-2`, `HL-6`, `HL-7`, `HL-3`; keep `IN-1`, `IN-2`, `IN-7`; on Homelab use `HLAB-1b`, `HLAB-5`, `HLAB-10` (CI/ARC/Zot) |
+| **Kubernetes / Systems / Linux SRE** *(e.g. Akamai ACDC / Senior II)* | Keep `HL-1`, `HL-2` (or `HL-11`), `HL-7` (or `HL-10`); lead Intel with `IN-1`, `IN-2`, `IN-4`, `IN-5`, `IN-7`; on Homelab pick `HLAB-1b`, `HLAB-6`, `HLAB-7` (Prometheus cardinality), `HLAB-9` (networking/security) |
+| **AI / Inference Cloud SRE** *(e.g. Akamai Inference Cloud)* | Highlight `HL-6` (LLM risk pipeline on ECS Fargate) + `HL-7` (APM incident RCA) + `HLAB-8` (n8n + Alertmanager + ephemeral GPU/Ollama triage) + `HLAB-1b` (multi-arch K8s) + `HLAB-7` (Prometheus observability) |
+| **CI/CD & DevSecOps Engineer** | Keep `HL-1`, `HL-3`, `HL-4`, `HL-6`, `HL-7a`; lead Intel with `IN-1`, `IN-2`, `IN-3`, `IN-4`, `IN-7`; on Homelab pick `HLAB-4`, `HLAB-5`, `HLAB-10` |
 
 ---
 
@@ -23,19 +23,19 @@ _Gdańsk, Poland · Mar 2025 – Present_
 #### Currently in `cv.md` `[ACTIVE]`
 
 - `HL-1` `[ACTIVE]` `[AWS · Terraform · CI/CD]`
-  - **AWS GitLab Runner platform:** Built a cost-efficient, team-wide runner fleet with Terraform and EC2 Auto Scaling — a 24/7 manager, one warm worker for immediate job pickup, and up to **8 ephemeral Spot Instance workers** replaced after every job.
-- `HL-2` `[ACTIVE]` `[Observability · Datadog · SRE]`
-  - **WebSphere observability:** Built Datadog dashboards and version-controlled JSON monitors across **72 WebSphere Application Servers** (52 prod, 20 dev/QA; online and batch) covering JVM, thread pools, connections, CPU, and memory, tuning noisy alerts to cut alert fatigue and speed up incident response.
+  - **AWS GitLab Runner platform:** Built a team-wide runner fleet with Terraform and EC2 Auto Scaling — a persistent manager, one warm worker for immediate job pickup, and up to **8 ephemeral Spot Instance workers** recycled after every job.
+- `HL-2` `[ACTIVE]` `[Observability · Datadog APM · SRE]`
+  - **Production observability (Datadog):** Built version-controlled JSON dashboards and monitors across **72 WebSphere servers** (52 prod, 20 dev/QA) and **up to ~50k queries/s** DB2 APM telemetry (throughput, latency, concurrency, JDBC pools, JVM), tuning noisy alerts to cut alert fatigue.
 - `HL-3` `[ACTIVE]` `[DevSecOps · Terraform · CI/CD]`
-  - **IaC security scanning:** Integrated Trivy into GitLab CI pipelines to scan Terraform code for security misconfigurations and vulnerabilities, enforcing automated pre-provision security gates on every MR before apply.
+  - **IaC security scanning:** Integrated Trivy into GitLab CI pipelines to scan Terraform code for security misconfigurations, enforcing automated pre-provision security gates on every MR before apply.
 - `HL-4` `[ACTIVE]` `[Deployment · Reliability]`
   - **Faster deployments:** Implemented in-place WAR file replacement to eliminate full application server restarts during deployment, reducing average deployment time from **22 to 6 minutes**.
 - `HL-5` `[ACTIVE]` `[Automation · Bash · Legacy Modernization]`
   - **Mainframe & WLP automation:** Automated legacy FIS (Freight Information System) deployments on IBM Mainframe by replacing manual UrbanCode Deploy GUI configuration with version-controlled Bash scripts, and redesigned WLP (WebSphere Liberty Profile) configuration scripts for easier review and maintenance.
 - `HL-6` `[ACTIVE]` `[AWS · Python · AI/LLM · Terraform]`
-  - **AI deployment risk pipeline:** Built an automated risk assessment pipeline analyzing **70–150 MRs** per bi-weekly release — a Python tool parses release MRs and assembles repository context, which a GitHub Copilot agent (LLM) analyzes into classified risk reports (Critical–Low) on a Terraform-provisioned AWS ECS Fargate runner.
-- `HL-7` `[ACTIVE]` `[CI/CD · Incident Response · SRE]`
-  - **CI/CD & incident response:** Maintained Jenkins and GitLab CI/CD pipelines supporting the FIS platform's build and deployment workflows, and collaborated with Database and Core Applications teams to diagnose and resolve production incidents affecting critical global shipping systems.
+  - **AI-assisted release risk assessment:** Built an automated pipeline analyzing **70–150 MRs** per bi-weekly release — a Python tool parses release MRs and assembles repository context for an LLM-powered analysis workflow (GitHub Copilot) generating classified risk reports (Critical–Low) on a Terraform-provisioned AWS ECS Fargate runner.
+- `HL-7` `[ACTIVE]` `[SRE · Incident Investigation · Postmortems · Datadog APM]`
+  - **Incident investigation & postmortems:** Investigated production incidents with Database and Core Apps teams; traced an apparent **10× CPU spike** to a Workload Manager (WLM) misclassification in under 2h using Datadog APM and changes across 23 repos, avoiding an unnecessary rollback, and led the postmortem and preventive release checks.
 
 #### Variants & Additional Bullets `[VARIANT / EXTRA]`
 
@@ -61,6 +61,10 @@ _Gdańsk, Poland · Mar 2025 – Present_
   - **Event-driven AWS ECS Fargate runners:** Provisioned an event-driven **AWS ECS Fargate** GitLab runner via Terraform to execute periodic release-scope monitoring and automated deployment risk evaluations.
 - `HL-6b` `[HISTORY]` `[Python · AI/LLM · Automation]` — *Split Python/AI-focused half of `HL-6` (from `fd07eed`)*
   - **Automated release risk analysis:** Developed a Python tool that parses release-scope MRs and assembles repository context for an LLM agent to generate classified deployment risk reports (Critical–Low) with diagnostic summaries.
+- `HL-10` `[EXTRA]` `[SRE · Incident RCA · Postmortems · Datadog APM]` — *Full standalone incident & postmortem bullet (great for Senior SRE / Reliability roles)*
+  - **Production incident RCA & postmortem:** Investigated an apparent **10× DB2 CPU spike** across 4 production LPARs after a bi-weekly release — correlated unsampled Datadog APM telemetry against 23 GitLab release repos to trace a WLM service-class misclassification in **under 2 hours**, preventing an unnecessary rollback, leading the formal 5-Whys postmortem, and adding an automated pre-release check to the release-risk analyzer.
+- `HL-11` `[EXTRA]` `[Observability · Datadog APM · Little's Law · DB2]` — *Standalone Datadog APM DB2 dashboard bullet (swap in for Observability / Performance SRE roles)*
+  - **Database APM observability:** Designed a JSON-as-code Datadog APM dashboard monitoring **up to ~50k DB2 queries/s** across 4 production LPARs (throughput, p50/p95/p99 latency, error rate, JDBC connection pools, and timeframe-independent Average Active Queries concurrency derived via Little's Law) to speed up post-release regression triage.
 
 ---
 
@@ -177,7 +181,7 @@ _2021 – Present_
 _GitHub · 2026_
 
 - `OSS-1` `[ACTIVE]` `[Helm · Kubernetes · Networking]`
-  - Contributed to the official Seerr Helm chart, implementing custom service annotations via Go template functions to enable advanced networking configurations such as Tailscale routing.
+  - Contributed [PR #2979](https://github.com/seerr-team/seerr/pull/2979) to the official Seerr Helm chart, implementing custom service annotations via Go template functions to enable advanced networking configurations such as Tailscale routing.
 
 ---
 
@@ -186,16 +190,16 @@ _GitHub · 2026_
 Swap the first 1–2 sentences of `## Summary` in [cv.md](cv.md) depending on the target role:
 
 - **`SUM-DEFAULT` `[ACTIVE]` (General SRE / DevOps):**
-  > Site Reliability / DevOps Engineer with 5 years of experience building and operating CI/CD platforms, automating infrastructure as code (Terraform, Ansible, Helm), and keeping critical systems observable and reliable (Prometheus, Grafana, Datadog). Hands-on with Jenkins, GitLab CI and GitHub Actions, and with Kubernetes and AWS across production CI infrastructure and a GitOps-managed bare-metal cluster. Work closely with developer and database teams to remove deployment friction and resolve production incidents, and enjoy documenting and teaching what I build.
+  > Site Reliability / DevOps Engineer with 6+ years of experience designing scalable CI/CD platforms, automating infrastructure as code, and keeping production systems observable and reliable. Hands-on with AWS, Terraform, Ansible, Kubernetes, Linux, and observability stacks (Datadog, Prometheus, Grafana, Loki) across enterprise environments and a GitOps-managed bare-metal cluster. Partner closely with developer and database teams to modernize legacy workflows, investigate production incidents, and remove deployment friction — and enjoy documenting and teaching what I build.
 
 - **`SUM-CLOUD` `[VARIANT]` (Cloud / AWS / Platform SRE):**
-  > Site Reliability & Platform Engineer with 5 years of experience designing AWS infrastructure with Terraform, building autoscaling CI/CD platforms (EC2 Spot, ECS Fargate, Kubernetes ARC), and operating observability pipelines across production fleets (Datadog, Prometheus, Grafana, Loki). Focused on reliability, release automation, and shift-left security guardrails, partnering closely with engineering teams to eliminate deployment bottlenecks and resolve production incidents.
+  > Site Reliability & Platform Engineer with 6+ years of experience designing AWS infrastructure with Terraform, building autoscaling CI/CD platforms (EC2 Spot, ECS Fargate, Kubernetes ARC), and operating observability pipelines across production fleets (Datadog, Prometheus, Grafana, Loki). Focused on reliability, release automation, and shift-left security guardrails, partnering closely with engineering teams to eliminate deployment bottlenecks and resolve production incidents.
 
 - **`SUM-K8S-LINUX` `[VARIANT]` (Linux / Kubernetes / Infrastructure SRE — e.g., Akamai):**
-  > Site Reliability Engineer with 5 years of experience operating Linux-heavy infrastructure, multi-platform build systems, and Kubernetes platforms (ARC, bare-metal HA k3s with FluxCD GitOps). Experienced with Terraform, Ansible, Python/Bash automation, kernel/network performance tuning, and full-stack observability (Prometheus, Grafana, Loki, Datadog), collaborating across teams to improve reliability and resolve complex production incidents.
+  > Site Reliability Engineer with 6+ years of experience operating Linux-heavy infrastructure, multi-platform build systems, and Kubernetes platforms (ARC, bare-metal HA k3s with FluxCD GitOps). Experienced with Terraform, Ansible, Python/Bash automation, kernel/network performance tuning, and full-stack observability (Prometheus, Grafana, Loki, Datadog), collaborating across teams to improve reliability and resolve complex production incidents.
 
 - **`SUM-AI-SRE` `[VARIANT]` (Inference Cloud / AI Platform SRE):**
-  > Site Reliability Engineer with 5 years of experience operating distributed CI/CD, Linux, and Kubernetes infrastructure alongside observability stacks (Prometheus, Grafana, Datadog, Loki) and Terraform/Ansible automation. Hands-on building event-driven LLM/GPU operational workflows (AWS ECS Fargate release risk analysis and Alertmanager-driven ephemeral GPU incident triage) with strict reliability, isolation, and cost guardrails.
+  > Site Reliability Engineer with 6+ years of experience operating distributed CI/CD, Linux, and Kubernetes infrastructure alongside observability stacks (Prometheus, Grafana, Datadog, Loki) and Terraform/Ansible automation. Hands-on building event-driven LLM/GPU operational workflows (AWS ECS Fargate release risk analysis and Alertmanager-driven ephemeral GPU incident triage) with strict reliability, isolation, and cost guardrails.
 
 ---
 
