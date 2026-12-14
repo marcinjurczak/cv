@@ -57,6 +57,12 @@ _Gdańsk, Poland · Mar 2020 – Jun 2022_
 | **Linux & Systems**            | Linux (Debian, Ubuntu, RHEL, Arch), Troubleshooting, Performance Tuning, Cross-compilation |
 | **Languages**                  | Polish (Native), English (C1)                                                              |
 
+## Certifications
+
+### AWS Certified Solutions Architect – Associate (SAA-C03) — Amazon Web Services · [Credly](https://www.credly.com/badges/2c85200c-bd9f-405f-98a4-2fa6fd13abca/public_url)
+
+_Dec 2026_
+
 ## Personal Projects
 
 ### GitOps-driven Homelab

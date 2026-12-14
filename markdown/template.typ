@@ -68,9 +68,9 @@
 
   let parts = title.split(" — ")
   let heading = if parts.len() == 2 {
-    [#text(role-size, weight: "bold", fill: ink, parts.at(0))#text(org-size, fill: muted)[ — #parts.at(1)]]
+    [#text(role-size, weight: "bold", fill: ink, cmarker.render(parts.at(0)))#text(org-size, fill: muted)[ — #cmarker.render(parts.at(1))]]
   } else {
-    text(role-size, weight: "bold", fill: ink, title)
+    text(role-size, weight: "bold", fill: ink, cmarker.render(title))
   }
   block(sticky: true, above: 0pt, below: below-gap, width: 100%, grid(
     columns: (1fr, auto),
