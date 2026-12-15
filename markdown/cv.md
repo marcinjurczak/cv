@@ -12,7 +12,7 @@ Site Reliability / DevOps Engineer with 6+ years of experience designing scalabl
 
 ## Professional Experience
 
-### Site Reliability Engineer — Hapag-Lloyd AG
+### Site Reliability Engineer — Hapag-Lloyd Knowledge Center
 
 _Gdańsk, Poland · Mar 2025 – Present_
 
