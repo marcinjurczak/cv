@@ -25,7 +25,7 @@ _Gdańsk, Poland · Mar 2025 – Present_
 - `HL-1` `[ACTIVE]` `[AWS · Terraform · CI/CD]`
   - **AWS GitLab Runner platform:** Built a team-wide runner fleet with Terraform and EC2 Auto Scaling — a persistent manager, one warm worker for immediate job pickup, and up to **8 ephemeral Spot Instance workers** recycled after every job.
 - `HL-2` `[ACTIVE]` `[Observability · Datadog APM · SRE]`
-  - **Production observability (Datadog):** Built version-controlled JSON dashboards and monitors across **72 WebSphere servers** (52 prod, 20 dev/QA) and **up to ~50k queries/s** DB2 APM telemetry (throughput, latency, concurrency, JDBC pools, JVM), tuning noisy alerts to cut alert fatigue.
+  - **Production observability (Datadog):** Built version-controlled JSON dashboards and monitors across **72 WebSphere servers** (52 prod, 20 dev/QA) and **up to ~50k queries/s** DB2 APM telemetry (throughput, latency, concurrency, JDBC pools, JVM).
 - `HL-3` `[ACTIVE]` `[DevSecOps · Terraform · CI/CD]`
   - **IaC security scanning:** Integrated Trivy into GitLab CI pipelines to scan Terraform code for security misconfigurations, enforcing automated pre-provision security gates on every MR before apply.
 - `HL-4` `[ACTIVE]` `[Deployment · Reliability]`
@@ -130,23 +130,23 @@ _Gdańsk, Poland · Mar 2020 – Jun 2022_
 
 ## Personal Projects
 
-### GitOps-driven Homelab
+### GitOps-driven Homelab — [github.com/marcinjurczak/homelab](https://github.com/marcinjurczak/homelab)
 _2024 – Present_
 
 #### Currently in `cv.md` `[ACTIVE]`
 
-- `HLAB-1` `[ACTIVE]` `[Kubernetes · GitOps]`
-  - Architected a bare-metal Kubernetes cluster (**7 nodes, 180+ pods**) managed entirely via FluxCD GitOps.
-- `HLAB-2` `[ACTIVE]` `[Performance · k6]`
-  - Implemented an automated performance testing framework using **k6** and the k6-operator to conduct load and stress tests on infrastructure services and identify system bottlenecks.
-- `HLAB-3` `[ACTIVE]` `[Observability · Prometheus · Loki]`
-  - Deployed a full observability stack (**Prometheus, Grafana, Loki, Alloy**) covering system, hardware, and resource metrics and application logs across the cluster.
-- `HLAB-4` `[ACTIVE]` `[Security · Secrets · GitOps]`
-  - Secured all cluster secrets with **SOPS** encryption in a GitHub GitOps repository so the full cluster configuration stays version-controlled without exposing credentials.
-- `HLAB-5` `[ACTIVE]` `[CI/CD · Kind · Testing · GitOps]`
-  - Built an ephemeral end-to-end test environment in GitHub Actions that bootstraps the cluster's GitOps infrastructure in a throwaway **kind cluster** with per-run SOPS keys, verifies layered Flux reconciliation, and runs in-cluster smoke tests.
+- `HLAB-1` `[ACTIVE]` `[Kubernetes · GitOps · Storage · Databases]`
+  - Architected a multi-arch bare-metal k3s cluster (**7 nodes, 180+ pods**) managed via FluxCD GitOps, running **8 CloudNativePG PostgreSQL clusters** on **Longhorn** replicated NVMe storage.
+- `HLAB-2` `[ACTIVE]` `[CI/CD · DevSecOps · Kind · ARC]`
+  - Built a GitHub Actions CI/CD pipeline (**Trivy, gitleaks, kube-linter, Renovate**) on self-hosted **ARC runners**, with an ephemeral **kind** cluster for end-to-end Flux reconciliation smoke tests.
+- `HLAB-3` `[ACTIVE]` `[Observability · Prometheus · Loki · SRE]`
+  - Operated a full observability stack for cluster metrics, logs, and alerting (**Prometheus, Grafana, Loki, Alloy, Alertmanager**) plus **Gatus** for synthetic endpoint monitoring.
+- `HLAB-4` `[ACTIVE]` `[Security · Networking · SSO · Secrets]`
+  - Hardened cluster security and networking with **SOPS + Age**, **Pod Security Admission** (restricted), NetworkPolicy isolation, **Authentik** SSO, and **Tailscale** Split DNS.
+- `HLAB-5` `[ACTIVE]` `[Performance · k6]`
+  - Automated infrastructure load and stress testing with **k6** and the k6-operator to identify bottlenecks.
 - `HLAB-6` `[ACTIVE]` `[Linux · Ansible · Networking]`
-  - Tuned Linux kernel network parameters (**sysctl**) across all nodes via Ansible to resolve filesystem and network bottlenecks.
+  - Tuned Linux kernel parameters (**sysctl**) across all nodes via Ansible to resolve network and filesystem bottlenecks.
 
 #### Additional Bullets (Mined from Obsidian Homelab Docs) `[VARIANT / EXTRA]`
 

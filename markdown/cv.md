@@ -17,12 +17,12 @@ Site Reliability / DevOps Engineer with 6+ years of experience designing scalabl
 _Gdańsk, Poland · Mar 2025 – Present_
 
 - **AWS GitLab Runner platform:** Built a team-wide runner fleet with Terraform and EC2 Auto Scaling — a persistent manager, one warm worker for immediate job pickup, and up to **8 ephemeral Spot Instance workers** recycled after every job.
-- **Production observability (Datadog):** Built version-controlled JSON dashboards and monitors across **72 WebSphere servers** (52 prod, 20 dev/QA) and **up to ~50k queries/s** DB2 APM telemetry (throughput, latency, concurrency, JDBC pools, JVM), tuning noisy alerts to cut alert fatigue.
-- **IaC security scanning:** Integrated Trivy into GitLab CI pipelines to scan Terraform code for security misconfigurations, enforcing automated pre-provision security gates on every MR before apply.
-- **Faster deployments:** Implemented in-place WAR file replacement to eliminate full application server restarts during deployment, reducing average deployment time from **22 to 6 minutes**.
-- **Mainframe & WLP automation:** Automated legacy FIS (Freight Information System) deployments on IBM Mainframe by replacing manual UrbanCode Deploy GUI configuration with version-controlled Bash scripts, and redesigned WLP (WebSphere Liberty Profile) configuration scripts for easier review and maintenance.
-- **AI-assisted release risk assessment:** Built an automated pipeline analyzing **70–150 MRs** per bi-weekly release — a Python tool parses release MRs and assembles repository context for an LLM-powered analysis workflow (GitHub Copilot) generating classified risk reports (Critical–Low) on a Terraform-provisioned AWS ECS Fargate runner.
+- **Production observability (Datadog):** Built version-controlled JSON dashboards and monitors across **72 WebSphere servers** (52 prod, 20 dev/QA) and **up to ~50k queries/s** DB2 APM telemetry (throughput, latency, concurrency, JDBC pools, JVM).
 - **Incident investigation & postmortems:** Investigated production incidents with Database and Core Apps teams; traced an apparent **10× CPU spike** to a Workload Manager (WLM) misclassification in under 2h using Datadog APM and recent changes across 23 repos, avoiding an unnecessary rollback, and led the postmortem and preventive release checks.
+- **AI-assisted release risk assessment:** Built an automated pipeline analyzing **70–150 MRs** per bi-weekly release — a Python tool parses release MRs and assembles repository context for an LLM-powered analysis workflow (GitHub Copilot) generating classified risk reports (Critical–Low) on a Terraform-provisioned AWS ECS Fargate runner.
+- **Faster deployments:** Implemented in-place WAR file replacement to eliminate full application server restarts during deployment, reducing average deployment time from **22 to 6 minutes**.
+- **IaC security scanning:** Integrated Trivy into GitLab CI pipelines to scan Terraform code for security misconfigurations, enforcing automated pre-provision security gates on every MR before apply.
+- **Mainframe & WLP automation:** Automated legacy FIS (Freight Information System) deployments on IBM Mainframe by replacing manual UrbanCode Deploy GUI configuration with version-controlled Bash scripts, and redesigned WLP (WebSphere Liberty Profile) configuration scripts for easier review and maintenance.
 
 ### Infrastructure and DevOps Engineer — Intel Technology Poland
 
@@ -47,10 +47,10 @@ _Gdańsk, Poland · Mar 2020 – Jun 2022_
 
 | Category                       | Technologies & Tools                                                                       |
 | :----------------------------- | :----------------------------------------------------------------------------------------- |
-| **Cloud & IaC**                | AWS (EC2, ECS Fargate, Auto Scaling), Terraform, Ansible                                   |
+| **Cloud & IaC**                | AWS (VPC, IAM, S3, EC2, ECS Fargate, Auto Scaling), Terraform, Ansible                     |
 | **Containers & Orchestration** | Kubernetes, Helm, Docker                                                                   |
 | **CI/CD**                      | Git, GitHub Actions, GitLab CI/CD, GitLab Runner, Jenkins, GitOps (FluxCD)                 |
-| **Observability**              | Datadog (APM), Prometheus, Grafana, Loki, ELK Stack (Elasticsearch, Logstash, Kibana)      |
+| **Observability**              | Datadog (APM), Prometheus, Grafana, Loki, Alloy, Alertmanager                              |
 | **Security & Testing**         | Trivy, Coverity, SOPS (Secrets Management), Load Testing (k6)                              |
 | **Networking**                 | Traefik, MetalLB, Tailscale, DNS, HTTPS/TLS, Reverse Proxies, Load Balancing               |
 | **Programming**                | Python, Bash, C, C++, Make                                                                 |
@@ -65,16 +65,16 @@ _Dec 2026_
 
 ## Personal Projects
 
-### GitOps-driven Homelab
+### GitOps-driven Homelab — [github.com/marcinjurczak/homelab](https://github.com/marcinjurczak/homelab)
 
 _2024 – Present_
 
-- Architected a bare-metal Kubernetes cluster (**7 nodes, 180+ pods**) managed entirely via FluxCD GitOps.
-- Built an ephemeral end-to-end test environment in GitHub Actions that bootstraps the cluster's GitOps infrastructure in a throwaway **kind cluster** with per-run SOPS keys, verifies layered Flux reconciliation, and runs in-cluster smoke tests.
-- Deployed a full observability stack (**Prometheus, Grafana, Loki, Alloy**) covering system, hardware, and resource metrics and application logs across the cluster.
-- Implemented an automated performance testing framework using **k6** and the k6-operator to conduct load and stress tests on infrastructure services and identify system bottlenecks.
-- Secured all cluster secrets with **SOPS** encryption in a GitHub GitOps repository so the full cluster configuration stays version-controlled without exposing credentials.
-- Tuned Linux kernel network parameters (**sysctl**) across all nodes via Ansible to resolve filesystem and network bottlenecks.
+- Architected a multi-arch bare-metal k3s cluster (**7 nodes, 180+ pods**) managed via FluxCD GitOps, running **8 CloudNativePG PostgreSQL clusters** on **Longhorn** replicated NVMe storage.
+- Built a GitHub Actions CI/CD pipeline (**Trivy, gitleaks, kube-linter, Renovate**) on self-hosted **ARC runners**, with an ephemeral **kind** cluster for end-to-end Flux reconciliation smoke tests.
+- Operated a full observability stack for cluster metrics, logs, and alerting (**Prometheus, Grafana, Loki, Alloy, Alertmanager**) plus **Gatus** for synthetic endpoint monitoring.
+- Hardened cluster security and networking with **SOPS + Age**, **Pod Security Admission** (restricted), NetworkPolicy isolation, **Authentik** SSO, and **Tailscale** Split DNS.
+- Automated infrastructure load and stress testing with **k6** and the k6-operator to identify bottlenecks.
+- Tuned Linux kernel parameters (**sysctl**) across all nodes via Ansible to resolve network and filesystem bottlenecks.
 
 ### Infrastructure as Code — Ansible & Git
 
