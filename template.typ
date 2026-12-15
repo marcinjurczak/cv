@@ -87,7 +87,20 @@
 #let body-md = parts.slice(1, -1).join("\n---\n")
 #let gdpr = parts.at(-1).trim().trim(regex("[*_]"))
 
-// --- Header ---
+// --- Header (optionally prepend private contact details via --input) ---
+#let phone = sys.inputs.at("phone", default: "").trim()
+#let phone-uri = sys.inputs.at("phone_uri", default: "").trim()
+#let email = sys.inputs.at("email", default: "").trim()
+#let contact-parts = ()
+#if phone != "" {
+  contact-parts.push(if phone-uri != "" { "[" + phone + "](tel:" + phone-uri + ")" } else { phone })
+}
+#if email != "" {
+  contact-parts.push("[" + email + "](mailto:" + email + ")")
+}
+#contact-parts.push(header-lines.at(2))
+#let contact-line = contact-parts.join(" · ")
+
 #block(width: 100%, below: 12pt, align(center, stack(
   text(22pt, weight: "bold", fill: ink, tracking: -0.02em, header-lines.at(0).trim("# ")),
   14pt,
@@ -96,7 +109,7 @@
     text(10pt, fill: muted, cmarker.render(header-lines.at(1)))
   },
   10pt,
-  text(8.7pt, fill: muted, cmarker.render(header-lines.at(2))),
+  text(8.7pt, fill: muted, cmarker.render(contact-line)),
   9pt,
   line(length: 100%, stroke: 0.75pt + border),
 )))

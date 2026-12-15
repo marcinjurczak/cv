@@ -2,7 +2,7 @@
 
 **Site Reliability Engineer** · Gdańsk, Poland
 
-[REDACTED_PHONE](tel:REDACTED_PHONE) · [redacted@example.com](mailto:redacted@example.com) · [github.com/marcinjurczak](https://github.com/marcinjurczak) · [linkedin.com/in/marcin-jurczak](https://linkedin.com/in/marcin-jurczak)
+[github.com/marcinjurczak](https://github.com/marcinjurczak) · [linkedin.com/in/marcin-jurczak](https://linkedin.com/in/marcin-jurczak)
 
 ---
 
