@@ -1,6 +1,6 @@
 # CV
 
-Pure Markdown CV (`cv.md`) compiled directly to A4 PDF with [Typst](https://typst.app/) and published to GitHub Pages at [marcinjurczak.github.io/cv](https://marcinjurczak.github.io/cv/).
+Pure Markdown CV (`cv.md`) compiled directly to A4 PDF with [Typst](https://typst.app/) and published to GitHub Pages at [cv.jurczak.site](https://cv.jurczak.site).
 
 ## Files
 

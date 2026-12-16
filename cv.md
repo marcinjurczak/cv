@@ -2,7 +2,7 @@
 
 **Site Reliability Engineer** · Gdańsk, Poland
 
-[github.com/marcinjurczak](https://github.com/marcinjurczak) · [linkedin.com/in/marcin-jurczak](https://linkedin.com/in/marcin-jurczak)
+[github.com/marcinjurczak](https://github.com/marcinjurczak) · [linkedin.com/in/marcin-jurczak](https://linkedin.com/in/marcin-jurczak) · [cv.jurczak.site](https://cv.jurczak.site)
 
 ---
 
