@@ -7,17 +7,17 @@ on:
     paths:
       - "cv.md"
       - "template.typ"
+      - "style.css"
       - "Makefile"
       - "fonts/**"
-      - "scripts/**"
       - ".github/workflows/build.yml"
   pull_request:
     paths:
       - "cv.md"
       - "template.typ"
+      - "style.css"
       - "Makefile"
       - "fonts/**"
-      - "scripts/**"
       - ".github/workflows/build.yml"
   workflow_dispatch: {}
 

@@ -1,5 +1,4 @@
 TYPST ?= typst
-PYTHON ?= python3
 GDPR ?= true
 PUBLIC ?= 0
 CONTACT_FILE ?= contact.env
@@ -34,14 +33,7 @@ pdf:
 
 html:
 	mkdir -p $(SITE_DIR)/fonts
-	$(PYTHON) scripts/build_html.py \
-		--input cv.md \
-		--output $(SITE_DIR)/index.html \
-		--pdf Marcin_Jurczak.pdf \
-		--gdpr '$(GDPR)' \
-		--phone '$(PHONE)' \
-		--phone-uri '$(PHONE_URI)' \
-		--email '$(EMAIL)'
+	$(TYPST) compile --features html --format html --font-path fonts $(TYPST_INPUTS) template.typ $(SITE_DIR)/index.html
 	cp $(addprefix fonts/,$(SITE_FONTS)) $(SITE_DIR)/fonts/
 	touch $(SITE_DIR)/.nojekyll
 

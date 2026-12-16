@@ -6,8 +6,8 @@ Pure Markdown CV (`cv.md`) compiled directly to A4 PDF with [Typst](https://typs
 
 - `cv.md` — Pure GitHub-Flavored Markdown CV (renders directly on GitHub, Obsidian, VS Code, etc., without personal phone/email).
 - `bullets.md` — Master library of active, variant, and extra experience/project bullets (plus tailorable summaries) for swapping per job application.
-- `template.typ` — Small Typst styling template that renders `cv.md` via `@preview/cmarker` and optionally injects contact details from `contact.env`.
-- `scripts/build_html.py` — Zero-dependency Python script that renders `cv.md` into a responsive HTML page matching `template.typ` for GitHub Pages.
+- `template.typ` — Small Typst template that renders `cv.md` via `@preview/cmarker` to both A4 PDF and HTML (`--features html`), optionally injecting contact details from `contact.env`.
+- `style.css` — Minimal CSS stylesheet embedded by `template.typ` during Typst HTML export.
 - `fonts/` — Bundled Roboto font family used by Typst and self-hosted on GitHub Pages.
 - `Makefile` — Build shortcuts (`make`, `make html`, `make site`, `make watch`, `make clean`).
 
@@ -23,11 +23,11 @@ When `contact.env` is absent (e.g., on GitHub Actions) or `PUBLIC=1` is passed, 
 
 ## Usage
 
-Requires `typst` (`sudo pacman -S typst` on Arch, `brew install typst` on macOS) and `python3` for HTML generation:
+Requires `typst` (`sudo pacman -S typst` on Arch, `brew install typst` on macOS):
 
 ```bash
 make           # builds Marcin_Jurczak.pdf (with GDPR clause & local contact.env)
-make html      # builds _site/index.html and copies bundled fonts
+make html      # compiles _site/index.html via Typst HTML export and copies fonts
 make site      # builds both PDF and complete _site/ directory for GitHub Pages
 make GDPR=0    # builds without GDPR clause (for international roles)
 make PUBLIC=1  # builds redacted output without contact.env values
