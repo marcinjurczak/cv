@@ -4,8 +4,9 @@ JOBS.md
 LISTINGS.md
 contact.env
 
-# Compiled PDFs
+# Compiled outputs
 *.pdf
+_site/
 
 # Editor / OS clutter
 .DS_Store
