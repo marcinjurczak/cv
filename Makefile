@@ -2,6 +2,7 @@ TYPST ?= typst
 GDPR ?= true
 PUBLIC ?= 0
 CONTACT_FILE ?= contact.env
+SITE_DIR ?= _site
 
 ifneq ($(filter 1 true yes,$(PUBLIC)),)
   CV_PHONE :=
@@ -22,15 +23,20 @@ TYPST_INPUTS := \
 	--input 'phone_uri=$(PHONE_URI)' \
 	--input 'email=$(EMAIL)'
 
-.PHONY: all pdf watch clean
+.PHONY: all pdf site watch clean
 
 all: pdf
 
 pdf:
 	$(TYPST) compile --font-path fonts $(TYPST_INPUTS) template.typ Marcin_Jurczak.pdf
 
+site: pdf
+	mkdir -p $(SITE_DIR)
+	cp index.html Marcin_Jurczak.pdf $(SITE_DIR)/
+	touch $(SITE_DIR)/.nojekyll
+
 watch:
 	$(TYPST) watch --font-path fonts $(TYPST_INPUTS) template.typ Marcin_Jurczak.pdf
 
 clean:
-	rm -f Marcin_Jurczak.pdf
+	rm -rf Marcin_Jurczak.pdf $(SITE_DIR)
