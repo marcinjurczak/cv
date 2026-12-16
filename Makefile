@@ -3,7 +3,6 @@ GDPR ?= true
 PUBLIC ?= 0
 CONTACT_FILE ?= contact.env
 SITE_DIR ?= _site
-SITE_FONTS := Roboto-Regular.ttf Roboto-Italic.ttf Roboto-Medium.ttf Roboto-Bold.ttf
 
 ifneq ($(filter 1 true yes,$(PUBLIC)),)
   CV_PHONE :=
@@ -24,21 +23,17 @@ TYPST_INPUTS := \
 	--input 'phone_uri=$(PHONE_URI)' \
 	--input 'email=$(EMAIL)'
 
-.PHONY: all pdf html site watch clean
+.PHONY: all pdf site watch clean
 
 all: pdf
 
 pdf:
 	$(TYPST) compile --font-path fonts $(TYPST_INPUTS) template.typ Marcin_Jurczak.pdf
 
-html:
-	mkdir -p $(SITE_DIR)/fonts
-	$(TYPST) compile --features html --format html --font-path fonts $(TYPST_INPUTS) template.typ $(SITE_DIR)/index.html
-	cp $(addprefix fonts/,$(SITE_FONTS)) $(SITE_DIR)/fonts/
+site: pdf
+	mkdir -p $(SITE_DIR)
+	cp index.html Marcin_Jurczak.pdf $(SITE_DIR)/
 	touch $(SITE_DIR)/.nojekyll
-
-site: pdf html
-	cp Marcin_Jurczak.pdf $(SITE_DIR)/Marcin_Jurczak.pdf
 
 watch:
 	$(TYPST) watch --font-path fonts $(TYPST_INPUTS) template.typ Marcin_Jurczak.pdf

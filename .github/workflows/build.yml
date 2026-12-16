@@ -7,7 +7,7 @@ on:
     paths:
       - "cv.md"
       - "template.typ"
-      - "style.css"
+      - "index.html"
       - "Makefile"
       - "fonts/**"
       - ".github/workflows/build.yml"
@@ -15,7 +15,7 @@ on:
     paths:
       - "cv.md"
       - "template.typ"
-      - "style.css"
+      - "index.html"
       - "Makefile"
       - "fonts/**"
       - ".github/workflows/build.yml"
