@@ -5,18 +5,9 @@
 **Markdown CV compiled to A4 PDF with [Typst](https://typst.app/) and published on GitHub Pages.**
 
 <p>
-  <a href="https://marcinjurczak.github.io/cv/">
-    <img src="https://img.shields.io/badge/Live_PDF-marcinjurczak.github.io%2Fcv-0369a1?style=flat-square&logo=readthedocs&logoColor=white" alt="View Live PDF" />
-  </a>
-  <a href="https://github.com/marcinjurczak/cv/actions/workflows/build.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/marcinjurczak/cv/build.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=Build%20%26%20Deploy" alt="Build and Deploy Status" />
-  </a>
-  <a href="https://typst.app/">
-    <img src="https://img.shields.io/badge/Typeset_with-Typst-239DAD?style=flat-square&logo=typst&logoColor=white" alt="Typeset with Typst" />
-  </a>
-  <a href="cv.md">
-    <img src="https://img.shields.io/badge/Source-Pure_Markdown-111827?style=flat-square&logo=markdown&logoColor=white" alt="Pure Markdown Source" />
-  </a>
+  <a href="https://marcinjurczak.github.io/cv/"><img src="https://img.shields.io/badge/Live_PDF-marcinjurczak.github.io%2Fcv-0369a1?style=flat-square&logo=readthedocs&logoColor=white" alt="View Live PDF" /></a>
+  <a href="https://github.com/marcinjurczak/cv/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/marcinjurczak/cv/build.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=Build%20%26%20Deploy" alt="Build and Deploy Status" /></a>
+  <a href="https://typst.app/"><img src="https://img.shields.io/badge/Typeset_with-Typst-239DAD?style=flat-square&logo=typst&logoColor=white" alt="Typeset with Typst" /></a>
 </p>
 
 </div>
