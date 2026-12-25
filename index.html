@@ -1,12 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=Marcin_Jurczak.pdf">
-  <title>Marcin Jurczak — CV</title>
-  <script>location.replace("Marcin_Jurczak.pdf");</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'self'; frame-src 'self'; base-uri 'self'"
+  />
+  <title>Marcin Jurczak — CV (Site Reliability &amp; DevOps Engineer)</title>
+  <meta
+    name="description"
+    content="Curriculum Vitae of Marcin Jurczak — Site Reliability &amp; DevOps Engineer in Gdańsk, Poland (AWS SAA-C03, Terraform, Kubernetes, CI/CD, Observability)."
+  />
+  <link rel="canonical" href="https://cv.jurczak.site/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://cv.jurczak.site/" />
+  <meta property="og:title" content="Marcin Jurczak — CV (Site Reliability &amp; DevOps Engineer)" />
+  <meta
+    property="og:description"
+    content="A4 Typst PDF and mobile-friendly web CV — AWS, Terraform, Kubernetes, FluxCD GitOps, CI/CD, Observability."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="viewer.css" />
 </head>
 <body>
-  <p>Redirecting to <a href="Marcin_Jurczak.pdf">Marcin_Jurczak.pdf</a>…</p>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <strong>Marcin Jurczak</strong>
+      <span>// cv.jurczak.site</span>
+    </div>
+    <nav class="actions" aria-label="CV actions">
+      <button type="button" id="btn-view-pdf" class="btn btn-pdf-toggle is-active">[pdf view]</button>
+      <button type="button" id="btn-view-web" class="btn">[web view]</button>
+      <a href="Marcin_Jurczak.pdf" download="Marcin_Jurczak.pdf" class="btn btn-primary">[↓ download pdf]</a>
+      <a href="https://jurczak.live/" target="_blank" rel="noopener noreferrer" class="btn">[jurczak.live ↗]</a>
+      <a href="https://github.com/marcinjurczak" target="_blank" rel="noopener noreferrer" class="btn">[github ↗]</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="pdf-pane" class="pdf-pane" aria-label="PDF CV preview">
+      <iframe
+        class="pdf-frame"
+        src="Marcin_Jurczak.pdf#view=FitH"
+        title="Marcin Jurczak CV (PDF)"
+      >
+        <p>
+          Inline PDF viewing is unavailable in this browser.
+          <a href="Marcin_Jurczak.pdf">Download Marcin_Jurczak.pdf</a>.
+        </p>
+      </iframe>
+    </section>
+
+    <section id="web-pane" class="web-pane hidden" aria-label="Web CV">
+      <div class="mobile-banner">
+        <span>Viewing mobile-friendly web CV synced from <code>cv.md</code>.</span>
+        <a href="Marcin_Jurczak.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">[open / download A4 pdf ↗]</a>
+      </div>
+      <article class="cv-sheet">
+<!-- CV_HTML_CONTENT -->
+      </article>
+    </section>
+  </main>
+
+  <script defer src="viewer.js"></script>
 </body>
 </html>
