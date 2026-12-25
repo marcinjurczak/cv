@@ -47,7 +47,7 @@ _Gdańsk, Poland · Mar 2020 – Jun 2022_
 
 | Category                       | Technologies & Tools                                                                       |
 | :----------------------------- | :----------------------------------------------------------------------------------------- |
-| **Cloud & IaC**                | AWS (VPC, IAM, S3, EC2, ECS Fargate, Auto Scaling), Terraform, Ansible                     |
+| **Cloud & IaC**                | AWS (VPC, IAM, S3, CloudFront, WAFv2, EC2, ECS Fargate, Auto Scaling), Terraform, Ansible  |
 | **Containers & Orchestration** | Kubernetes, Helm, Docker                                                                   |
 | **CI/CD**                      | Git, GitHub Actions, GitLab CI/CD, GitLab Runner, Jenkins, GitOps (FluxCD)                 |
 | **Observability**              | Datadog (APM), Prometheus, Grafana, Loki, Alloy, Alertmanager                              |
@@ -70,18 +70,22 @@ _Dec 2026_
 _2024 – Present_
 
 - Architected a multi-architecture bare-metal k3s cluster (**7 nodes, 180+ pods**) managed via FluxCD GitOps, running **8 CloudNativePG PostgreSQL clusters** on **Longhorn** replicated NVMe storage.
+- Designed a Terraform-managed **AWS S3 disaster recovery** stack (**S3 Object Lock**, isolated prefix-locked IAM, **CloudNativePG** Barman Cloud WAL PITR, tiered **Longhorn** backups, rolling Ansible `etcd` S3 snapshots, and append-only **Glacier Deep Archive**).
 - Built a GitHub Actions CI/CD pipeline (**Trivy, gitleaks, kube-linter, Renovate**) on self-hosted **ARC runners**, with an ephemeral **kind** cluster for end-to-end Flux reconciliation smoke tests.
-- Operated a full observability stack for cluster metrics, logs, and alerting (**Prometheus, Grafana, Loki, Alloy, Alertmanager**) plus **Gatus** for synthetic endpoint monitoring.
-- Hardened cluster security and networking with **SOPS + Age**, **Pod Security Admission** (restricted), NetworkPolicy isolation, **Authentik** SSO, and **Tailscale** Split DNS.
-- Automated infrastructure load and stress testing with **k6** and the k6-operator to identify bottlenecks.
-- Tuned Linux kernel parameters (**sysctl**) across all nodes via Ansible to resolve network and filesystem bottlenecks.
+- Operated a full observability stack (**Prometheus, Grafana, Loki, Alloy, Alertmanager, Gatus**) and hardened cluster security with **SOPS + Age**, restricted **PSA**, NetworkPolicy isolation, **Authentik** SSO, and **Tailscale** Split DNS.
+- Automated load testing (**k6-operator**) and node kernel/network tuning (**sysctl** via Ansible) to resolve storage and network bottlenecks.
+
+### Zero-Cost AWS Portfolio — [jurczak.live](https://jurczak.live) · [github.com/marcinjurczak/jurczak.live](https://github.com/marcinjurczak/jurczak.live)
+
+_2026 – Present_
+
+- Provisioned a **$0/month** static hosting stack in Terraform: private **S3** origin with **CloudFront OAC**, **AWS WAFv2**, free CloudFront Function clean URLs, strict CSP, native S3 state locking, keyless **GitHub Actions OIDC** deploys, and **Trivy** IaC / drift-check CI.
 
 ### Infrastructure as Code — Ansible & Git
 
 _2021 – Present_
 
-- Built a configuration management system in Ansible to deploy dotfiles across multiple Linux environments.
-- Wrote modular, idempotent Ansible roles enabling repeatable OS re-provisioning.
+- Built modular, idempotent **Ansible** roles to automate dotfiles and repeatable Linux workstation re-provisioning.
 
 ### Open Source Contribution — Seerr Helm Chart
 
